@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromosomes, Genes and DNA - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f4f8;
+            color: #102a43;
+            font-size: 1.2rem;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-check {
+            background-color: #2b6cb0;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #2c5282;
+            transform: scale(1.05);
+        }
+
+        .cloze-input {
+            border-bottom: 2px solid #bee3f8;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 130px;
+            transition: all 0.3s;
+        }
+
+        .cloze-input:focus {
+            border-color: #3182ce;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .dna-band {
+            height: 4px;
+            fill: #2d3748;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-blue-900 mb-4 uppercase tracking-tight">Chromosomes, Genes & DNA</h1>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            <div class="bg-blue-900 text-white p-6 rounded-2xl shadow-lg border-b-8 border-blue-700">
+                <h2 class="text-xl font-bold mb-2">Learning Objectives</h2>
+                <ul class="list-disc list-inside space-y-1 text-blue-100 text-sm">
+                    <li>Describe the structure of chromosomes and DNA.</li>
+                    <li>Explain the relationship between DNA, genes, and the nucleus.</li>
+                    <li>Analyze DNA profiling evidence in forensic science.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-cyan-500">
+                <h2 class="text-xl font-bold mb-2 text-cyan-900">Key Vocabulary</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-semibold">Nucleus</span>
+                    <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-semibold">Double Helix</span>
+                    <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-semibold">Nucleotide</span>
+                    <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-semibold">Genome</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- Starter Section -->
+        <section class="lesson-card p-8 bg-blue-50 border-2 border-blue-100">
+            <h2 class="text-3xl font-bold mb-4 flex items-center gap-2 text-blue-900">
+                🧬 Starter: Identical vs Non-Identical
+            </h2>
+            <p class="mb-6 text-lg">Thinking back to variation, how do you think identical twins are formed compared to non-identical twins?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <textarea class="w-full p-4 rounded-xl border-2 border-blue-200 focus:border-blue-500 h-24 mb-4" placeholder="Type your thoughts here..."></textarea>
+                <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-inner">
+                    <details class="text-blue-700 cursor-pointer">
+                        <summary class="font-bold">Reveal Scientific Answer</summary>
+                        <div class="mt-4 space-y-3 text-sm">
+                            <p><strong>Identical Twins:</strong> Formed when one egg is fertilised by one sperm, and the resulting embryo splits into two. They share 100% of their DNA.</p>
+                            <p><strong>Non-Identical:</strong> Formed when two separate eggs are fertilised by two separate sperm. They are no more genetically similar than regular siblings.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: The Hierarchy of Life -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center text-blue-900">Inside the Cell</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg leading-relaxed">The cell is the functional building block of an organism. To find our genetic code, we have to look deeper:</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border-l-4 border-blue-500">
+                            <div class="bg-blue-100 p-2 rounded-full font-bold">1</div>
+                            <div>
+                                <p class="font-bold">Nucleus</p>
+                                <p class="text-sm text-gray-600">The "Control Center" containing the genetic material.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border-l-4 border-cyan-500">
+                            <div class="bg-cyan-100 p-2 rounded-full font-bold">2</div>
+                            <div>
+                                <p class="font-bold">Chromosome</p>
+                                <p class="text-sm text-gray-600">Long, coiled threads of DNA. Humans have 46 (23 pairs).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border-l-4 border-teal-500">
+                            <div class="bg-teal-100 p-2 rounded-full font-bold">3</div>
+                            <div>
+                                <p class="font-bold">Gene</p>
+                                <p class="text-sm text-gray-600">A short section of DNA that codes for a specific characteristic.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-200">
+                        <p class="text-xs font-bold text-yellow-800 italic">Fact: The overall number of genes that make up an organism is known as its <strong>Genome</strong>. Humans have approx. 20,500 genes!</p>
+                    </div>
+                </div>
+                <div class="flex justify-center bg-white p-8 rounded-3xl shadow-inner border border-blue-50">
+                    <!-- Deep Dive Illustration -->
+                    <svg viewBox="0 0 200 200" width="300">
+                        <!-- Cell -->
+                        <circle cx="100" cy="100" r="90" fill="#ebf8ff" stroke="#90cdf4" stroke-width="2" />
+                        <!-- Nucleus -->
+                        <circle cx="100" cy="100" r="45" fill="#bee3f8" stroke="#63b3ed" stroke-width="2" />
+                        <text x="100" y="80" text-anchor="middle" font-size="8" font-weight="bold" fill="#2c5282">Nucleus</text>
+                        <!-- Chromosome -->
+                        <path d="M90 90 L110 110 M90 110 L110 90" stroke="#2b6cb0" stroke-width="6" stroke-linecap="round" />
+                        <text x="100" y="125" text-anchor="middle" font-size="8" font-weight="bold" fill="#2b6cb0">Chromosome</text>
+                        <!-- Labels -->
+                        <path d="M140 100 L170 100" stroke="#cbd5e0" fill="none" />
+                        <text x="175" y="102" font-size="8">Cell</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: DNA Structure -->
+        <section class="lesson-card p-8 border-2 border-cyan-100">
+            <h2 class="text-3xl font-bold mb-4 text-blue-900">DNA: The Double Helix</h2>
+            <p class="mb-8">DNA is a double helix protein structure. It was discovered by <strong>Rosalind Franklin</strong> and modeled by <strong>Watson and Crick</strong>. It consists of units called nucleotides, each comprising a phosphate group, a sugar group, and a nitrogenous base.</p>
+            
+            <div class="flex flex-col items-center justify-center">
+                <!-- DNA Double Helix Vector -->
+                <svg viewBox="0 0 100 200" width="120">
+                    <path d="M30 20 Q50 60 70 20 Q90 -20 110 20" fill="none" stroke="#2b6cb0" stroke-width="4" transform="rotate(90 50 100)"/>
+                    <path d="M30 50 Q50 90 70 50 Q90 10 110 50" fill="none" stroke="#63b3ed" stroke-width="4" transform="rotate(90 50 100) translate(0 30)"/>
+                    <!-- Steps -->
+                    <line x1="35" y1="20" x2="65" y2="20" stroke="#f56565" stroke-width="2" />
+                    <line x1="35" y1="40" x2="65" y2="40" stroke="#4299e1" stroke-width="2" />
+                    <line x1="35" y1="60" x2="65" y2="60" stroke="#48bb78" stroke-width="2" />
+                    <line x1="35" y1="80" x2="65" y2="80" stroke="#ed8936" stroke-width="2" />
+                    <line x1="35" y1="100" x2="65" y2="100" stroke="#f56565" stroke-width="2" />
+                    <line x1="35" y1="120" x2="65" y2="120" stroke="#4299e1" stroke-width="2" />
+                    <line x1="35" y1="140" x2="65" y2="140" stroke="#48bb78" stroke-width="2" />
+                    <line x1="35" y1="160" x2="65" y2="160" stroke="#ed8936" stroke-width="2" />
+                </svg>
+                <div class="mt-6 text-center">
+                    <p class="font-bold text-sm">Rosalind Franklin's Work</p>
+                    <p class="text-xs text-gray-500 italic">Her X-ray crystallography image was key to solving this structure.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: DNA Profiling & Forensic Science -->
+        <section class="lesson-card p-8 bg-slate-900 text-white">
+            <h2 class="text-3xl font-bold mb-6 text-blue-400 text-center">DNA Fingerprinting (Profiling)</h2>
+            
+            <div class="bg-slate-800 p-6 rounded-2xl mb-12 border border-slate-700 text-blue-100">
+                <h3 class="font-bold text-xl mb-3 text-white">How it works:</h3>
+                <p class="text-sm leading-relaxed mb-6">
+                    DNA fingerprinting is used to identify the unique <strong>base pair sequence</strong> of an individual. Since DNA is unique to every person (except identical twins), it provides a biological signature that can be used in several critical fields:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 text-center">
+                        <span class="text-3xl">🚔</span>
+                        <h4 class="font-bold text-xs mt-2 uppercase tracking-wide">Solving Crimes</h4>
+                        <p class="text-[10px] mt-1 text-slate-400">Comparing DNA from crime scenes to suspects.</p>
+                    </div>
+                    <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 text-center">
+                        <span class="text-3xl">👨‍👩‍👦</span>
+                        <h4 class="font-bold text-xs mt-2 uppercase tracking-wide">Paternity/Maternity</h4>
+                        <p class="text-[10px] mt-1 text-slate-400">Verifying biological relationships between parents and children.</p>
+                    </div>
+                    <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 text-center">
+                        <span class="text-3xl">🧬</span>
+                        <h4 class="font-bold text-xs mt-2 uppercase tracking-wide">Genetic Diseases</h4>
+                        <p class="text-[10px] mt-1 text-slate-400">Identifying and screening for inherited medical conditions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-red-400">The Marquis Case Study</h3>
+                    <p class="text-sm text-slate-300">Marquis was convicted based on teeth marks, but the <strong>Innocence Project</strong> is using DNA evidence to verify his case. Compare the DNA profiles below.</p>
+                    
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-red-400 mb-4 uppercase text-[10px] tracking-widest">DNA Electrophoresis Gel</h4>
+                        <div class="flex gap-4 items-end overflow-x-auto pb-4">
+                            <!-- Crime Scene -->
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-10 h-40 bg-slate-700 border border-slate-600 relative">
+                                    <svg viewBox="0 0 40 160" class="absolute inset-0">
+                                        <!-- Crime Scene Bands -->
+                                        <rect x="0" y="20" width="40" height="4" fill="#3182ce"/>
+                                        <rect x="0" y="50" width="40" height="4" fill="#3182ce"/>
+                                        <rect x="0" y="85" width="40" height="4" fill="#3182ce"/>
+                                        <rect x="0" y="120" width="40" height="4" fill="#3182ce"/>
+                                        <rect x="0" y="145" width="40" height="4" fill="#3182ce"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[8px] font-bold text-blue-400 uppercase">Crime Scene</span>
+                            </div>
+                            <!-- Marquis -->
+                            <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition">
+                                <div class="w-8 h-40 bg-slate-700 border border-slate-600 relative">
+                                    <svg viewBox="0 0 40 160" class="absolute inset-0">
+                                        <rect x="0" y="30" width="40" height="4" fill="#e53e3e"/>
+                                        <rect x="0" y="70" width="40" height="4" fill="#e53e3e"/>
+                                        <rect x="0" y="100" width="40" height="4" fill="#e53e3e"/>
+                                        <rect x="0" y="130" width="40" height="4" fill="#e53e3e"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[8px]">MARQUIS</span>
+                            </div>
+                            <!-- Taylor -->
+                            <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition">
+                                <div class="w-8 h-40 bg-slate-700 border border-slate-600 relative">
+                                    <svg viewBox="0 0 40 160" class="absolute inset-0">
+                                        <rect x="0" y="15" width="40" height="4" fill="#48bb78"/>
+                                        <rect x="0" y="45" width="40" height="4" fill="#48bb78"/>
+                                        <rect x="0" y="80" width="40" height="4" fill="#48bb78"/>
+                                        <rect x="0" y="115" width="40" height="4" fill="#48bb78"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[8px]">TAYLOR</span>
+                            </div>
+                            <!-- Peter -->
+                            <div class="flex flex-col items-center gap-2 opacity-100 transition ring-2 ring-yellow-400 ring-offset-2 ring-offset-slate-800 rounded">
+                                <div class="w-8 h-40 bg-slate-700 border border-slate-600 relative">
+                                    <svg viewBox="0 0 40 160" class="absolute inset-0">
+                                        <!-- Peter matches Crime Scene exactly -->
+                                        <rect x="0" y="20" width="40" height="4" fill="#ecc94b"/>
+                                        <rect x="0" y="50" width="40" height="4" fill="#ecc94b"/>
+                                        <rect x="0" y="85" width="40" height="4" fill="#ecc94b"/>
+                                        <rect x="0" y="120" width="40" height="4" fill="#ecc94b"/>
+                                        <rect x="0" y="145" width="40" height="4" fill="#ecc94b"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[8px] font-bold text-yellow-400">PETER</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-900/50 p-6 rounded-3xl border border-blue-800">
+                    <h4 class="font-bold text-blue-300 mb-4">The Verdict:</h4>
+                    <p class="text-xs mb-4">Based on the profiles, should Marquis be exonerated (set free)?</p>
+                    <div class="space-y-4">
+                        <select id="verdict-select" class="w-full p-3 bg-slate-900 border border-blue-700 rounded-xl text-sm outline-none">
+                            <option value="">Choose Suspect...</option>
+                            <option value="marquis">No, the DNA matches Marquis</option>
+                            <option value="taylor">Yes, the DNA matches Taylor</option>
+                            <option value="peter">Yes, the DNA matches Peter</option>
+                        </select>
+                        <textarea id="profiling-explanation" class="w-full p-4 bg-slate-900 border border-blue-700 rounded-xl h-24 text-xs" placeholder="Explain the evidence to Marquis..."></textarea>
+                        <button onclick="checkVerdict()" class="w-full py-2 bg-red-600 rounded-lg font-bold hover:bg-red-500 transition">Submit Findings</button>
+                        <p id="verdict-feedback" class="mt-2 text-center text-sm font-bold h-4"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary: Summary Cloze -->
+        <section class="lesson-card p-8 bg-blue-900 text-white">
+            <h2 class="text-3xl font-bold mb-8 text-blue-300 text-center">Plenary: Core Knowledge Check</h2>
+            <div id="plenary-box" class="leading-loose space-y-6 text-sm">
+                <p>
+                    The nucleus contains <input type="text" data-ans="chromosomes" class="cloze-input"> which are made up of double <input type="text" data-ans="helix" class="cloze-input"> structures known as DNA. A short section of the DNA is the <input type="text" data-ans="gene" class="cloze-input"> which <input type="text" data-ans="codes" class="cloze-input"> for different characteristics of an organism.
+                </p>
+                <p>
+                    The DNA is made up of nucleotides which consist of a phosphate group, <input type="text" data-ans="sugar" class="cloze-input"> group and base. 
+                </p>
+                <p>
+                    DNA <input type="text" data-ans="fingerprinting" class="cloze-input"> is used to identify base pair <input type="text" data-ans="sequence" class="cloze-input">. This helps in maternity/paternity tests and solving <input type="text" data-ans="crimes" class="cloze-input">.
+                </p>
+            </div>
+            <div class="mt-12 text-center flex flex-col items-center">
+                <p class="text-[10px] text-blue-300 mb-6 uppercase tracking-widest font-bold">Keywords: gene | fingerprinting | crimes | helix | chromosomes | sequence | sugar | codes</p>
+                <button onclick="checkPlenary()" class="bg-cyan-500 hover:bg-cyan-400 px-12 py-4 rounded-full font-bold transition text-blue-900 shadow-xl">Submit Final Check</button>
+                <div id="plenary-score" class="mt-6 text-2xl font-bold text-cyan-300"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-blue-600 border-t border-blue-200">
+        <p>© 2024 Biology Interactive Series - Chromosomes & DNA</p>
+    </footer>
+
+    <script>
+        function checkVerdict() {
+            const val = document.getElementById('verdict-select').value;
+            const feedback = document.getElementById('verdict-feedback');
+            if(val === 'peter') {
+                feedback.innerText = "✓ Correct! Peter's DNA profile matches the crime scene exactly.";
+                feedback.className = "mt-2 text-center text-sm font-bold text-green-400";
+            } else {
+                feedback.innerText = "✗ Incorrect findings. Look closer at the band alignment.";
+                feedback.className = "mt-2 text-center text-sm font-bold text-red-400";
+            }
+        }
+
+        function checkPlenary() {
+            const inputs = document.querySelectorAll('.cloze-input');
+            let score = 0;
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                const ans = input.dataset.ans.toLowerCase();
+                if (val === ans) {
+                    input.style.color = "#4fd1c5";
+                    score++;
+                } else {
+                    input.style.color = "#fc8181";
+                }
+            });
+            const feedback = document.getElementById('plenary-score');
+            feedback.innerText = `Final Score: ${score} / ${inputs.length}`;
+        }
+    </script>
+</body>
+</html>
